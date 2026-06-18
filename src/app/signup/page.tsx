@@ -20,7 +20,7 @@ export default function Signup(){
         try{
           const response = await axios.post("/api/users/signup", userDetails);
           console.log("Signup response: ", response.data)
-         router.push("/login")
+         
 
         }
         catch(error){
@@ -32,6 +32,7 @@ export default function Signup(){
             email:"",
             password:""
         })
+        router.push("/profile")
 
     }
     return (
@@ -135,7 +136,7 @@ export default function Signup(){
               forgot password?
             </div>
             <div>
-                <p> Already have an account? <span className="text-cyan-500 hover:underline cursor-pointer" onClick={()=>alert("Redirecting to login page")}>Login</span> </p>
+                <p> Already have an account? <span className="text-cyan-500 hover:underline cursor-pointer" onClick={()=> router.push('/login')}>Login</span> </p>
             </div>
         </div>
         </div>

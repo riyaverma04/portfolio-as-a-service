@@ -32,7 +32,7 @@ export default function Login(){
                 email:"",
                 password:""
             })
-            router.push('/')
+            router.push('/profile')
     
         }
         return (
@@ -110,7 +110,7 @@ export default function Login(){
                   forgot password?
                 </div>
                 <div>
-                    <p> doesn't have an account? <span className="text-cyan-500 hover:underline cursor-pointer" onClick={()=>alert("Redirecting to signup page")}>Sign up</span> </p>
+                    <p> doesn't have an account? <span className="text-cyan-500 hover:underline cursor-pointer" onClick={()=> router.push('/signup')}>Sign up</span> </p>
                 </div>
             </div>
             </div>

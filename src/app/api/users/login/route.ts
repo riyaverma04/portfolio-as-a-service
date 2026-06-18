@@ -2,7 +2,7 @@ import useRouter from "next/navigation"
 import {NextResponse, NextRequest} from "next/server"
 import {connectToDatabase} from "../../../../dbConfig/dbconfig"
 import bcrypt from "bcryptjs";
-import jwt from 'jsonwebtoken';
+import  * as jwt from 'jsonwebtoken';
 
 import User from "@/models/userModel";
 
@@ -27,14 +27,18 @@ export  async function POST(request:NextRequest){
         return NextResponse.json({message:"Invalid credentials"}, {status:400})
     }
     //if password is matched then return success message
-    const response = NextResponse.json({message:"Login successful"}, {status:200})        
+    const response = NextResponse.json({message:"Login successful"}, {status:200})
+    const secretKey = process.env.JWT_SECRET;
+    if(!secretKey){
+        throw new Error("JWT_SECRET is not defined in environment variables");
+    }        
     //generate a token and set it in the cookie
     const tokenData = jwt.sign({
         _id: user._id,
         email:user.email,
         userName: user.userName
 
-    },process.env.JWT_SECRET!, {expiresIn:"1d"})
+    },secretKey, {expiresIn:"1d"})
     response.cookies.set("token", tokenData, {
         httpOnly: true
     })
